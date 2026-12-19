@@ -43,7 +43,7 @@ With more than 12 categories, **ggrafit** warns and switches from Safe to Dynami
 
 ## Map continuous values
 
-The theme uses TealGrn for continuous values such as life expectancy.
+The theme uses Emrld for continuous values such as life expectancy.
 
 ``` r
 # install.packages("sf")
@@ -57,9 +57,9 @@ life_map <- ggplot(spData::world, aes(fill = lifeExp)) +
 life_map
 ```
 
-<img src="man/figures/README-life-expectancy-1.png" alt="Life expectancy at birth in 2014 ranges from about 51 years in pale green to 84 years in dark blue." width="100%" />
+<img src="man/figures/README-life-expectancy-1.png" alt="Life expectancy at birth in 2014 ranges from about 51 years in pale yellow-green to 84 years in dark blue-green." width="100%" />
 
-Set the midpoint to 70 years to show lower values in teal and higher values in orange.
+The Geyser palette shows values below 70 years in teal and values above 70 in orange.
 
 ``` r
 life_map + scale_grafit_diverging(midpoint = 70)

@@ -12,11 +12,11 @@ test_that("both Krub weights are available", {
   expect_equal(as.character(info$weight), c("normal", "bold"))
 })
 
-test_that("continuous color and fill use TealGrn", {
+test_that("continuous color and fill use Emrld", {
   theme <- theme_grafit()
-  teal <- rcartocolor::carto_pal(name = "TealGrn")
-  expect_equal(theme$palette.colour.continuous, teal)
-  expect_equal(theme$palette.fill.continuous, teal)
+  emrld <- rcartocolor::carto_pal(name = "Emrld")
+  expect_equal(theme$palette.colour.continuous, emrld)
+  expect_equal(theme$palette.fill.continuous, emrld)
 })
 
 test_that("12 categories use Safe and 13 switch to Dynamic", {

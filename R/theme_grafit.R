@@ -5,7 +5,7 @@
 #' In grayscale, use line types or point shapes to distinguish teal and olive.
 #' With more categories, the scale warns and uses the Dynamic palette from
 #' [grDevices::hcl.colors()] for all categories.
-#' Continuous values use TealGrn.
+#' Continuous values use Emrld.
 #' These defaults apply to both color and fill.
 #' For differences around a reference value, add [scale_grafit_diverging()].
 #'
@@ -29,7 +29,7 @@
 #'   theme_grafit(base_family = "sans")
 #' @export
 theme_grafit <- function(base_size = 12, base_family = "Krub") {
-  continuous <- rcartocolor::carto_pal(name = "TealGrn")
+  continuous <- rcartocolor::carto_pal(name = "Emrld")
 
   ggplot2::theme_minimal(
     base_size = base_size, base_family = base_family,
