@@ -1,0 +1,9 @@
+.Rproj.user
+.Renviron
+*.Rcheck
+*.tar.gz
+.Rhistory
+.RData
+.Ruserdata
+Rplots.pdf
+/README.html
