@@ -93,7 +93,13 @@ For **PDF**, use `device = grDevices::cairo_pdf` with Krub installed on your sys
 With R's default PDF device, use `theme_grafit(base_family = "sans")`.
 
 In **Quarto with Typst**, use `dev: ragg_png` for bitmaps or `dev: svglite` for vector figures.
-For SVGs, set [Typst's `font-paths`](https://quarto.org/docs/output-formats/typst.html#fonts-support) to the directory returned by `system.file("fonts", package = "ggrafit")`.
+For SVGs, set [`TYPST_FONT_PATHS`](https://quarto.org/docs/output-formats/typst.html#fonts-support) in the R session that launches Quarto so Typst can find Krub.
+Omit `font-paths` from the YAML because it overrides this setting.
+
+```r
+Sys.setenv(TYPST_FONT_PATHS = system.file("fonts", package = "ggrafit"))
+quarto::quarto_render("report.qmd", output_format = "typst")
+```
 
 ## Licenses
 

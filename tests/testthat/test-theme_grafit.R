@@ -27,5 +27,7 @@ test_that("12 categories use Safe and 13 switch to Dynamic", {
 
   expect_warning(layer <- ggplot2::layer_data(plot), "Dynamic")
   expect_equal(layer$colour, grDevices::hcl.colors(13, "Dynamic"))
-  expect_equal(layer$fill, rcartocolor::carto_pal(name = "Safe")[data$y])
+  safe <- rcartocolor::carto_pal(name = "Safe")
+  expect_equal(layer$fill[1:4], safe[c(2, 7, 8, 5)])
+  expect_setequal(layer$fill[1:12], safe)
 })

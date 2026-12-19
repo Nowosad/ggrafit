@@ -1,8 +1,11 @@
 #' A minimal theme for scientific figures and maps
 #'
-#' Uses Safe for up to 12 categories and TealGrn for continuous values.
+#' Uses the Safe palette for up to 12 categories, starting with rose, teal,
+#' and olive.
+#' In grayscale, use line types or point shapes to distinguish teal and olive.
 #' With more categories, the scale warns and uses the Dynamic palette from
 #' [grDevices::hcl.colors()] for all categories.
+#' Continuous values use TealGrn.
 #' These defaults apply to both color and fill.
 #' For differences around a reference value, add [scale_grafit_diverging()].
 #'
@@ -54,7 +57,8 @@ theme_grafit <- function(base_size = 12, base_family = "Krub") {
 grafit_discrete <- function(n) {
   safe <- rcartocolor::carto_pal(name = "Safe")
   if (n <= length(safe)) {
-    return(safe[seq_len(n)])
+    safe_order <- c(2, 7, 8, 5, 6, 4, 1, 9, 3, 11, 10, 12)
+    return(safe[safe_order[seq_len(n)]])
   }
 
   warning(
