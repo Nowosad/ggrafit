@@ -5,6 +5,45 @@ test_that("Krub is the default and font settings can be overridden", {
   expect_equal(text$size, 14)
 })
 
+test_that("typography scales with the base text, including later overrides", {
+  ratios <- c(plot.title = 1.2, strip.text = 0.95, axis.text = 0.9,
+              legend.title = 1, legend.text = 0.8)
+  sizes <- function(theme) {
+    vapply(names(ratios), function(name) {
+      ggplot2::calc_element(name, theme)$size
+    }, numeric(1))
+  }
+
+  theme <- theme_grafit(base_size = 10)
+  expect_equal(sizes(theme), 10 * ratios)
+  larger <- theme + ggplot2::theme(
+    text = ggplot2::element_text(size = 14, family = "sans")
+  )
+  expect_equal(sizes(larger), 14 * ratios)
+  for (name in names(ratios)) {
+    expect_equal(ggplot2::calc_element(name, larger)$family, "sans")
+  }
+})
+
+test_that("heading weights and neutral colors are preserved", {
+  theme <- theme_grafit()
+  expect_equal(ggplot2::calc_element("plot.title", theme)$face, "bold")
+  expect_equal(ggplot2::calc_element("strip.text", theme)$face, "bold")
+  expect_equal(ggplot2::calc_element("strip.text", theme)$colour, "#383D40FF")
+  expect_equal(ggplot2::calc_element("axis.text", theme)$colour, "#5f6b73")
+  expect_equal(ggplot2::calc_element("panel.grid.major", theme)$colour, "#EDEEECFF")
+  expect_equal(ggplot2::calc_element("text", theme)$colour, "#22272b")
+  expect_equal(ggplot2::calc_element("plot.background", theme)$fill, "#fffffd")
+  expect_equal(ggplot2::calc_element("geom", theme)$accent, "#2f9bc1")
+})
+
+test_that("legend text respects a blank parent", {
+  theme <- theme_grafit() + ggplot2::theme(text = ggplot2::element_blank())
+  for (name in c("legend.title", "legend.text")) {
+    expect_true(inherits(ggplot2::calc_element(name, theme), "element_blank"))
+  }
+})
+
 test_that("both Krub weights are available", {
   fonts <- systemfonts::match_fonts("Krub", weight = c("normal", "bold"))
   info <- systemfonts::font_info(path = fonts$path)

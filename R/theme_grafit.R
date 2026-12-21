@@ -29,27 +29,40 @@
 #'   theme_grafit(base_family = "sans")
 #' @export
 theme_grafit <- function(base_size = 12, base_family = "Krub") {
+  style <- grafit_style(base_size, base_family)
   continuous <- rcartocolor::carto_pal(name = "Emrld")
 
   ggplot2::theme_minimal(
-    base_size = base_size, base_family = base_family,
-    ink = "#22272b", paper = "#fffffd", accent = "#2f9bc1"
+    base_size = style$base_size, base_family = style$base_family,
+    ink = style$ink, paper = style$paper, accent = style$accent
   ) +
     ggplot2::theme(
       palette.color.discrete = grafit_discrete,
       palette.fill.discrete = grafit_discrete,
       palette.color.continuous = continuous,
       palette.fill.continuous = continuous,
-      plot.title = ggplot2::element_text(face = "bold"),
+      plot.title = ggplot2::element_text(
+        face = style$heading_face, size = ggplot2::rel(style$title_size)
+      ),
       axis.text = ggplot2::element_text(
-        color = "#5f6b73", size = ggplot2::rel(0.9)
+        color = style$muted, size = ggplot2::rel(style$label_size)
+      ),
+      panel.grid = ggplot2::element_line(
+        color = style$grid_color, inherit.blank = TRUE
       ),
       panel.grid.minor = ggplot2::element_blank(),
       panel.spacing = grid::unit(1.1, "lines"),
       strip.text = ggplot2::element_text(
-        face = "bold", size = ggplot2::rel(0.95)
+        face = style$heading_face, color = style$strip_color,
+        size = ggplot2::rel(style$strip_size)
       ),
       strip.placement = "outside",
+      legend.title = ggplot2::element_text(
+        size = ggplot2::rel(style$legend_title_size), inherit.blank = TRUE
+      ),
+      legend.text = ggplot2::element_text(
+        size = ggplot2::rel(style$legend_size), inherit.blank = TRUE
+      ),
       legend.position = "top"
     )
 }
