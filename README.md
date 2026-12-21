@@ -1,16 +1,16 @@
 
 <!-- Edit README.Rmd to update README.md. -->
 
-# ggrafit
+# grafit
 
-**ggrafit** provides a minimal ggplot2 theme for scientific figures and maps.
+**grafit** provides a minimal ggplot2 theme for scientific figures and maps.
 It pairs the bundled Krub fonts with [rcartocolor](https://jakubnowosad.com/rcartocolor/) palettes for color and fill.
 
 ## Installation
 
 ``` r
 # install.packages("pak")
-pak::pak("Nowosad/ggrafit")
+pak::pak("Nowosad/grafit")
 ```
 
 ## Plot categories
@@ -20,7 +20,7 @@ Add `theme_grafit()` to a plot or use `theme_set(theme_grafit())` for the whole 
 ``` r
 # install.packages("spData")
 library(ggplot2)
-library(ggrafit)
+library(grafit)
 
 coffee <- subset(spData::coffee_data, coffee_production_2017 >= 300)
 
@@ -39,7 +39,7 @@ production
 
 <img src="man/figures/README-coffee-1.png" alt="Brazil has the highest coffee production estimate, followed by Vietnam, Colombia, Peru, India, Uganda, and Indonesia." width="100%" />
 
-With more than 12 categories, **ggrafit** warns and switches from Safe to Dynamic.
+With more than 12 categories, **grafit** warns and switches from Safe to Dynamic.
 
 ## Map continuous values
 
@@ -87,7 +87,7 @@ For SVGs, set [`TYPST_FONT_PATHS`](https://quarto.org/docs/output-formats/typst.
 Omit `font-paths` from the YAML because it overrides this setting.
 
 ``` r
-Sys.setenv(TYPST_FONT_PATHS = system.file("fonts", package = "ggrafit"))
+Sys.setenv(TYPST_FONT_PATHS = system.file("fonts", package = "grafit"))
 quarto::quarto_render("report.qmd", output_format = "typst")
 ```
 

@@ -1,4 +1,4 @@
-Package: ggrafit
+Package: grafit
 Title: A Minimal 'ggplot2' Theme for Scientific Figures and Maps
 Version: 0.0.0.9000
 Authors@R:
@@ -8,8 +8,8 @@ Description: Provides a minimal theme for 'ggplot2' with bundled Krub
     fonts and qualitative and sequential palettes from 'rcartocolor'. A
     diverging scale highlights differences around a chosen midpoint.
 License: MIT + file LICENSE
-URL: https://github.com/Nowosad/ggrafit
-BugReports: https://github.com/Nowosad/ggrafit/issues
+URL: https://github.com/Nowosad/grafit
+BugReports: https://github.com/Nowosad/grafit/issues
 Imports:
     ggplot2 (>= 4.0.0),
     grDevices,

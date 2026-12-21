@@ -1,4 +1,4 @@
 library(testthat)
-library(ggrafit)
+library(grafit)
 
-test_check("ggrafit")
+test_check("grafit")
