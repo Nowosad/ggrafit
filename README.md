@@ -11,8 +11,6 @@ Use `base_size` and `base_family` to adjust the typography in all three.
 ``` r
 # install.packages("pak")
 pak::pak("Nowosad/grafit")
-# For the examples
-# install.packages(c("spData", "sf", "tmap", "ragg"))
 ```
 
 ## ggplot2
@@ -64,11 +62,12 @@ Choose the palette in the map layer.
 ``` r
 library(tmap)
 
-tm_shape(spData::world, crs = 8857) +
+tm_shape(spData::world) +
   tm_polygons("lifeExp", col = "white", lwd = 0.4,
               fill.scale = tm_scale_continuous(values = "carto.emrld"),
               fill.legend = tm_legend(title = "Years")) +
   tm_title("Life expectancy at birth in 2014") +
+  tm_crs("auto") +
   tm_grafit()
 ```
 
