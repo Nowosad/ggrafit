@@ -3,24 +3,26 @@
 
 # grafit
 
-**grafit** provides a minimal ggplot2 theme for scientific figures and maps.
-It pairs the bundled Krub fonts with [rcartocolor](https://jakubnowosad.com/rcartocolor/) palettes for color and fill.
+**grafit** gives ggplot2, tmap and grid figures a consistent style with the bundled Krub fonts.
+Use `base_size` and `base_family` to adjust the typography in all three.
 
 ## Installation
 
 ``` r
 # install.packages("pak")
 pak::pak("Nowosad/grafit")
+# For the examples
+# install.packages(c("spData", "sf", "tmap", "ragg"))
 ```
 
-## Plot categories
+## ggplot2
 
-Add `theme_grafit()` to a plot or use `theme_set(theme_grafit())` for the whole session.
+`theme_grafit()` uses Safe for up to 12 categories and Dynamic for larger sets.
+Continuous values use Emrld.
 
 ``` r
-# install.packages("spData")
-library(ggplot2)
 library(grafit)
+library(ggplot2)
 
 coffee <- subset(spData::coffee_data, coffee_production_2017 >= 300)
 
@@ -39,52 +41,67 @@ production
 
 <img src="man/figures/README-coffee-1.png" alt="Brazil has the highest coffee production estimate, followed by Vietnam, Colombia, Peru, India, Uganda, and Indonesia." width="100%" />
 
-With more than 12 categories, **grafit** warns and switches from Safe to Dynamic.
-
-## Map continuous values
-
-The theme uses Emrld for continuous values such as life expectancy.
+Use `scale_grafit_diverging()` to highlight differences from a reference value.
+Here, teal indicates fewer than 70 years and orange indicates more.
 
 ``` r
-# install.packages("sf")
-life_map <- ggplot(spData::world, aes(fill = lifeExp)) +
+ggplot(spData::world, aes(fill = lifeExp)) +
   geom_sf(color = "white", linewidth = 0.15) +
   coord_sf(crs = 8857, datum = NA) +
   labs(title = "Life expectancy at birth in 2014", fill = "Years",
        caption = "Gray indicates missing data") +
-  theme_grafit()
-
-life_map
-```
-
-<img src="man/figures/README-life-expectancy-1.png" alt="Life expectancy at birth in 2014 ranges from about 51 years in pale yellow-green to 84 years in dark blue-green." width="100%" />
-
-The Geyser palette shows values below 70 years in teal and values above 70 in orange.
-
-``` r
-life_map + scale_grafit_diverging(midpoint = 70)
+  theme_grafit() +
+  scale_grafit_diverging(midpoint = 70)
 ```
 
 <img src="man/figures/README-reference-1.png" alt="Life expectancy was below 70 years in much of sub-Saharan Africa and above 70 in most of Europe and the Americas." width="100%" />
 
-The scale defaults to `fill` and a midpoint of zero.
-For points or lines, use `scale_grafit_diverging("color")`.
+## tmap
+
+`tm_grafit()` styles a single static map in tmap 4 or later.
+Choose the palette in the map layer.
+
+``` r
+library(tmap)
+
+tm_shape(spData::world, crs = 8857) +
+  tm_polygons("lifeExp", col = "white", lwd = 0.4,
+              fill.scale = tm_scale_continuous(values = "carto.emrld"),
+              fill.legend = tm_legend(title = "Years")) +
+  tm_title("Life expectancy at birth in 2014") +
+  tm_grafit()
+```
+
+<img src="man/figures/README-life-expectancy-1.png" alt="Life expectancy at birth in 2014 ranges from about 51 years in pale yellow-green to 84 years in dark blue-green." width="100%" />
+
+## grid
+
+Pass `gpar_grafit()` to `gp` and override individual settings as needed.
+
+``` r
+library(grid)
+
+grid.newpage()
+grid.text(c("Sample", "Fit model", "Predict"), x = c(0.15, 0.5, 0.85),
+          gp = gpar_grafit("strip"))
+grid.segments(c(0.25, 0.61), 0.5, c(0.39, 0.75), 0.5,
+              arrow = arrow(length = unit(2, "mm")), gp = gpar_grafit("line", lwd = 1))
+```
+
+<img src="man/figures/README-workflow-1.png" alt="Three steps linked by arrows from sampling to model fitting to prediction." width="100%" />
 
 ## Save a figure
 
 Use ragg for PNGs with the bundled Krub fonts.
 
 ``` r
-# install.packages("ragg")
 ggsave("coffee.png", production, device = ragg::agg_png, width = 7, height = 4)
 ```
 
-For **PDF**, use `device = grDevices::cairo_pdf` with Krub installed on your system.
-With R’s default PDF device, use `theme_grafit(base_family = "sans")`.
+For PDF, use `grDevices::cairo_pdf` with Krub installed on your system or `base_family = "sans"` with the default PDF device.
 
-In **Quarto with Typst**, use `dev: ragg_png` for bitmaps or `dev: svglite` for vector figures.
-For SVGs, set [`TYPST_FONT_PATHS`](https://quarto.org/docs/output-formats/typst.html#fonts-support) in the R session that launches Quarto so Typst can find Krub.
-Omit `font-paths` from the YAML because it overrides this setting.
+For Quarto with Typst, use `dev: ragg_png` or `dev: svglite`.
+For SVGs, set [`TYPST_FONT_PATHS`](https://quarto.org/docs/output-formats/typst.html#fonts-support) before rendering and omit `font-paths` from the YAML.
 
 ``` r
 Sys.setenv(TYPST_FONT_PATHS = system.file("fonts", package = "grafit"))

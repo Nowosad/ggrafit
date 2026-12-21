@@ -1,12 +1,14 @@
 Package: grafit
-Title: A Minimal 'ggplot2' Theme for Scientific Figures and Maps
-Version: 0.0.0.9000
+Title: Minimal Themes for Scientific Figures and Maps
+Version: 0.0.1
 Authors@R:
     person("Jakub", "Nowosad", , "nowosad.jakub@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-1057-3721"))
-Description: Provides a minimal theme for 'ggplot2' with bundled Krub
-    fonts and qualitative and sequential palettes from 'rcartocolor'. A
-    diverging scale highlights differences around a chosen midpoint.
+Description: Provides a minimal 'ggplot2' theme with matching graphical
+    parameters for 'grid' and layout options for static maps in 'tmap'.
+    Includes bundled Krub fonts and qualitative and sequential palettes
+    from 'rcartocolor'. A diverging scale highlights differences around
+    a chosen midpoint.
 License: MIT + file LICENSE
 URL: https://github.com/Nowosad/grafit
 BugReports: https://github.com/Nowosad/grafit/issues
@@ -19,7 +21,8 @@ Imports:
 Suggests:
     ragg,
     spData,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    tmap (>= 4.0)
 Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-US

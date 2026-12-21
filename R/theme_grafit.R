@@ -34,6 +34,7 @@ theme_grafit <- function(base_size = 12, base_family = "Krub") {
 
   ggplot2::theme_minimal(
     base_size = style$base_size, base_family = style$base_family,
+    base_line_size = style$base_line_size,
     ink = style$ink, paper = style$paper, accent = style$accent
   ) +
     ggplot2::theme(
@@ -41,6 +42,9 @@ theme_grafit <- function(base_size = 12, base_family = "Krub") {
       palette.fill.discrete = grafit_discrete,
       palette.color.continuous = continuous,
       palette.fill.continuous = continuous,
+      text = ggplot2::element_text(
+        lineheight = style$line_height, inherit.blank = TRUE
+      ),
       plot.title = ggplot2::element_text(
         face = style$heading_face, size = ggplot2::rel(style$title_size)
       ),
