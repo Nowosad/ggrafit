@@ -33,9 +33,10 @@ Set label sizes for data layers and coordinate grids directly in
 }
 \examples{
 \dontshow{if (requireNamespace("tmap", quietly = TRUE, versionCheck = list(op = ">=", version = "4.0"))) withAutoprint(\{ # examplesIf}
-tmap::tm_shape(tmap::World, crs = 8857) +
+tmap::tm_shape(tmap::World) +
   tmap::tm_polygons("life_exp", fill.legend = tmap::tm_legend(title = "Years")) +
   tmap::tm_title("Life expectancy") +
+  tmap::tm_crs("auto") +
   tm_grafit(base_family = "sans")
 \dontshow{\}) # examplesIf}
 }

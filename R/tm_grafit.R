@@ -16,9 +16,10 @@
 #' @inheritParams theme_grafit
 #' @return A [tmap::tm_options()] layer for one map. Requires tmap 4.0 or later.
 #' @examplesIf requireNamespace("tmap", quietly = TRUE, versionCheck = list(op = ">=", version = "4.0"))
-#' tmap::tm_shape(tmap::World, crs = 8857) +
+#' tmap::tm_shape(tmap::World) +
 #'   tmap::tm_polygons("life_exp", fill.legend = tmap::tm_legend(title = "Years")) +
 #'   tmap::tm_title("Life expectancy") +
+#'   tmap::tm_crs("auto") +
 #'   tm_grafit(base_family = "sans")
 #' @export
 tm_grafit <- function(base_size = 12, base_family = "Krub") {

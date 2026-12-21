@@ -27,8 +27,7 @@ coffee <- subset(spData::coffee_data, coffee_production_2017 >= 300)
 production <- ggplot(coffee, aes(
   x = coffee_production_2017,
   y = reorder(name_long, coffee_production_2017),
-  fill = name_long
-)) +
+  fill = name_long)) +
   geom_col(width = 0.75, show.legend = FALSE) +
   labs(title = "Coffee production in 2017",
        x = "Thousands of 60 kg bags", y = NULL) +
