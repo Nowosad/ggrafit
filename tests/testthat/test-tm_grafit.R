@@ -1,4 +1,4 @@
-test_that("the tmap layout applies to one map and leaves data layers alone", {
+test_that("the tmap style applies to one map and preserves scale types", {
   skip_if_not_installed("tmap", "4.0")
   before <- tmap::tmap_options()
   mode <- getOption("tmap.mode")
@@ -14,8 +14,11 @@ test_that("the tmap layout applies to one map and leaves data layers alone", {
   expect_false(opts$frame)
   expect_false(opts$legend.frame)
   expect_false(opts$panel.label.frame)
-  expect_false(any(c("scale", "values.var", "legend.position", "inner.margins",
+  expect_false(any(c("scale", "scales.var", "legend.position", "inner.margins",
                      "outer.margins") %in% names(opts)))
+  expect_equal(opts$values.var$fill$seq, "carto.emrld")
+  expect_equal(opts$values.var$col$div, "carto.geyser")
+  expect_equal(opts$values.var$fill$unord, grafit_discrete(12))
 })
 
 test_that("tmap typography follows the shared size and color hierarchy", {

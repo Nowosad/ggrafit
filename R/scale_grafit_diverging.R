@@ -24,7 +24,7 @@
 #'   scale_grafit_diverging("color", name = "Difference from mean mpg")
 #' @export
 scale_grafit_diverging <- function(aesthetics = "fill", midpoint = 0, ...) {
-  cols <- rcartocolor::carto_pal(3, name = "Geyser")
+  cols <- rcartocolor::carto_pal(3, name = grafit_palettes$diverging)
   scale <- ggplot2::scale_fill_gradient2(
     low = cols[1], mid = cols[2], high = cols[3],
     midpoint = midpoint, aesthetics = aesthetics, ...
@@ -47,4 +47,20 @@ scale_grafit_diverging <- function(aesthetics = "fill", midpoint = 0, ...) {
     limits
   }
   scale
+}
+
+grafit_discrete <- function(n) {
+  safe <- grafit_palettes$safe
+  if (n <= length(safe)) {
+    return(safe[seq_len(n)])
+  }
+
+  warning(
+    sprintf(
+      "Safe supports up to %d categories. Using Dynamic for all %d categories.",
+      length(safe), n
+    ),
+    call. = FALSE
+  )
+  grDevices::hcl.colors(n, palette = "Dynamic")
 }

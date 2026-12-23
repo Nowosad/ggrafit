@@ -29,7 +29,7 @@
 #' @export
 theme_grafit <- function(base_size = 12, base_family = "Krub") {
   style <- grafit_style(base_size, base_family)
-  continuous <- rcartocolor::carto_pal(name = "Emrld")
+  continuous <- rcartocolor::carto_pal(name = grafit_palettes$sequential)
 
   ggplot2::theme_minimal(
     base_size = style$base_size, base_family = style$base_family,
@@ -68,21 +68,4 @@ theme_grafit <- function(base_size = 12, base_family = "Krub") {
       ),
       legend.position = "top"
     )
-}
-
-grafit_discrete <- function(n) {
-  safe <- rcartocolor::carto_pal(name = "Safe")
-  if (n <= length(safe)) {
-    safe_order <- c(2, 7, 8, 5, 6, 4, 1, 9, 3, 11, 10, 12)
-    return(safe[safe_order[seq_len(n)]])
-  }
-
-  warning(
-    sprintf(
-      "Safe supports up to %d categories. Using Dynamic for all %d categories.",
-      length(safe), n
-    ),
-    call. = FALSE
-  )
-  grDevices::hcl.colors(n, palette = "Dynamic")
 }

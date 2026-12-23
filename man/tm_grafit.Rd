@@ -2,7 +2,7 @@
 % Please edit documentation in R/tm_grafit.R
 \name{tm_grafit}
 \alias{tm_grafit}
-\title{A minimal layout for static maps in tmap}
+\title{A minimal style for static maps in tmap}
 \usage{
 tm_grafit(base_size = 12, base_family = "Krub")
 }
@@ -21,11 +21,18 @@ A \code{\link[tmap:tm_options]{tmap::tm_options()}} layer for one map. Requires 
 }
 \description{
 Add \code{tm_grafit()} to a map to match the titles, panel headings, legends
-and credits to \code{\link[=theme_grafit]{theme_grafit()}}. It sets a light background and removes
-the map, panel label and legend frames. It leaves palettes, symbol sizes,
-margins and component positions to the map author.
+and credits to \code{\link[=theme_grafit]{theme_grafit()}}.
+It sets a light background and removes the map, panel label and legend frames.
 }
 \details{
+Categorical scales use Safe for both \code{fill} and \code{col}.
+With more than 12 categories, tmap repeats colors by default.
+Sequential and ordinal scales use Emrld.
+Diverging scales use Geyser.
+tmap still chooses the scale type and class breaks.
+For ordered factors, specify \code{\link[tmap:tm_scale_ordinal]{tmap::tm_scale_ordinal()}} to use Emrld.
+To override a palette, set \code{values} in the layer's \code{fill.scale} or \code{col.scale}.
+
 Use \code{\link[tmap:tm_title]{tmap::tm_title()}} or \code{\link[tmap:tm_legend]{tmap::tm_legend()}} to style a single component.
 Add \code{\link[tmap:tm_options]{tmap::tm_options()}} after \code{tm_grafit()} to override map defaults.
 Set label sizes for data layers and coordinate grids directly in

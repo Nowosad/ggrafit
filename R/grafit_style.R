@@ -29,3 +29,12 @@ check_grafit_base <- function(base_size, base_family) {
     stop("`base_family` must be one non-missing string.", call. = FALSE)
   }
 }
+
+grafit_palettes <- list(
+  # Include the 12th color, gray, which cols4all reserves for missing data.
+  safe = rcartocolor::carto_pal(name = "Safe")[
+    c(2, 7, 8, 5, 6, 4, 1, 9, 3, 11, 10, 12)
+  ],
+  sequential = "Emrld",
+  diverging = "Geyser"
+)

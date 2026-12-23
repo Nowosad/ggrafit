@@ -1,9 +1,16 @@
-#' A minimal layout for static maps in tmap
+#' A minimal style for static maps in tmap
 #'
 #' Add `tm_grafit()` to a map to match the titles, panel headings, legends
-#' and credits to [theme_grafit()]. It sets a light background and removes
-#' the map, panel label and legend frames. It leaves palettes, symbol sizes,
-#' margins and component positions to the map author.
+#' and credits to [theme_grafit()].
+#' It sets a light background and removes the map, panel label and legend frames.
+#'
+#' Categorical scales use Safe for both `fill` and `col`.
+#' With more than 12 categories, tmap repeats colors by default.
+#' Sequential and ordinal scales use Emrld.
+#' Diverging scales use Geyser.
+#' tmap still chooses the scale type and class breaks.
+#' For ordered factors, specify [tmap::tm_scale_ordinal()] to use Emrld.
+#' To override a palette, set `values` in the layer's `fill.scale` or `col.scale`.
 #'
 #' Use [tmap::tm_title()] or [tmap::tm_legend()] to style a single component.
 #' Add [tmap::tm_options()] after `tm_grafit()` to override map defaults.
@@ -33,6 +40,7 @@ tm_grafit <- function(base_size = 12, base_family = "Krub") {
   # tmap uses relative text sizes. Its overall scale also resizes map symbols.
   size <- style$base_size / 12
   tmap::tm_options(
+    values.var = grafit_tmap_palettes(),
     text.fontfamily = style$base_family, attr.color = style$ink,
     frame = FALSE, bg.color = style$paper, outer.bg.color = style$paper,
     title.size = size * style$title_size, title.fontface = style$heading_face,
@@ -44,4 +52,24 @@ tm_grafit <- function(base_size = 12, base_family = "Krub") {
     legend.frame = FALSE, legend.bg.color = style$paper,
     credits.size = size * style$label_size, credits.color = style$muted
   )
+}
+
+grafit_tmap_palettes <- function() {
+  sequential <- paste0("carto.", tolower(grafit_palettes$sequential))
+  palettes <- list(
+    seq = sequential, ord = sequential,
+    div = paste0("carto.", tolower(grafit_palettes$diverging)),
+    unord = grafit_palettes$safe
+  )
+
+  # tmap replaces whole color entries, including variants such as fill.dots.
+  values <- tmap::tmap_options("values.var")$values.var
+  variants <- grep("^(fill|col)[.]", names(values), value = TRUE)
+  colors <- c("fill", "col", variants)
+  for (name in colors) {
+    # tmap takes the first match, so put specific palettes before fact and num.
+    other <- setdiff(names(values[[name]]), names(palettes))
+    values[[name]] <- c(palettes, values[[name]][other])
+  }
+  values[colors]
 }

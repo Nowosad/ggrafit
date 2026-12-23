@@ -56,14 +56,14 @@ ggplot(spData::world, aes(fill = lifeExp)) +
 ## tmap
 
 `tm_grafit()` styles a single static map in tmap 4 or later.
-Choose the palette in the map layer.
+You can override the default palette in the map layer.
 
 ``` r
 library(tmap)
 
 tm_shape(spData::world) +
   tm_polygons("lifeExp", col = "white", lwd = 0.4,
-              fill.scale = tm_scale_continuous(values = "carto.emrld"),
+              fill.scale = tm_scale_continuous(),
               fill.legend = tm_legend(title = "Years")) +
   tm_title("Life expectancy at birth in 2014") +
   tm_crs("auto") +
