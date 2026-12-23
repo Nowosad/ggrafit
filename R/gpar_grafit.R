@@ -28,7 +28,6 @@ gpar_grafit <- function(role = "text", base_size = 12, base_family = "Krub", ...
   if (!is.character(role) || length(role) != 1L || !role %in% roles) {
     stop("`role` must be one of ", paste(roles, collapse = ", "), ".", call. = FALSE)
   }
-  check_grafit_base(base_size, base_family)
 
   style <- grafit_style(base_size, base_family)
   text <- function(size = 1, color = style$ink, face = "plain") {
@@ -47,19 +46,19 @@ gpar_grafit <- function(role = "text", base_size = 12, base_family = "Krub", ...
   )
 
   overrides <- list(...)
-  if (length(overrides) && (is.null(names(overrides)) ||
-      any(!nzchar(names(overrides))) || anyDuplicated(names(overrides)))) {
+  params <- names(overrides)
+  if (length(unique(params)) != length(overrides) || "" %in% params) {
     stop("Each parameter in `...` must have a unique name.", call. = FALSE)
   }
   # grid silently ignores unknown parameters, including 'color' and 'size'.
   valid <- c("col", "fill", "alpha", "lty", "lwd", "lex", "lineend", "linejoin",
              "linemitre", "fontsize", "cex", "fontfamily", "fontface", "lineheight", "font")
-  unknown <- setdiff(names(overrides), valid)
+  unknown <- setdiff(params, valid)
   if (length(unknown)) {
     stop("Unknown grid parameter: ", paste(unknown, collapse = ", "), call. = FALSE)
   }
   # grid accepts 'font' as an alias but rejects both names together.
-  if ("font" %in% names(overrides)) defaults$fontface <- NULL
-  defaults[names(overrides)] <- overrides
+  if ("font" %in% params) defaults$fontface <- NULL
+  defaults[params] <- overrides
   do.call(grid::gpar, defaults)
 }

@@ -48,19 +48,3 @@ scale_grafit_diverging <- function(aesthetics = "fill", midpoint = 0, ...) {
   }
   scale
 }
-
-grafit_discrete <- function(n) {
-  safe <- grafit_palettes$safe
-  if (n <= length(safe)) {
-    return(safe[seq_len(n)])
-  }
-
-  warning(
-    sprintf(
-      "Safe supports up to %d categories. Using Dynamic for all %d categories.",
-      length(safe), n
-    ),
-    call. = FALSE
-  )
-  grDevices::hcl.colors(n, palette = "Dynamic")
-}

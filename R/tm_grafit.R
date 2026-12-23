@@ -30,13 +30,12 @@
 #'   tm_grafit(base_family = "sans")
 #' @export
 tm_grafit <- function(base_size = 12, base_family = "Krub") {
-  check_grafit_base(base_size, base_family)
+  style <- grafit_style(base_size, base_family)
   if (!requireNamespace("tmap", quietly = TRUE) ||
       getNamespaceVersion("tmap") < numeric_version("4.0")) {
     stop("Install tmap 4.0 or later to use `tm_grafit()`.", call. = FALSE)
   }
 
-  style <- grafit_style(base_size, base_family)
   # tmap uses relative text sizes. Its overall scale also resizes map symbols.
   size <- style$base_size / 12
   tmap::tm_options(
@@ -47,7 +46,7 @@ tm_grafit <- function(base_size = 12, base_family = "Krub") {
     panel.label.size = size * style$strip_size,
     panel.label.fontface = style$heading_face, panel.label.color = style$strip_color,
     panel.label.frame = FALSE, panel.label.bg.color = style$paper,
-    legend.title.size = size * style$legend_title_size,
+    legend.title.size = size,
     legend.text.size = size * style$legend_size,
     legend.frame = FALSE, legend.bg.color = style$paper,
     credits.size = size * style$label_size, credits.color = style$muted

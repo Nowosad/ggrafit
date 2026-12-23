@@ -13,7 +13,7 @@ test_that("grid text roles follow the corresponding ggplot2 elements", {
       col = element$colour, lineheight = element$lineheight
     )
     gp <- gpar_grafit(role, base_size = 15, base_family = "sans")
-    expect_equal(grid::textGrob("Example", gp = gp)$gp, expected, info = role)
+    expect_equal(gp, expected, info = role)
   }
 })
 
@@ -23,7 +23,7 @@ test_that("lines scale with the theme and leave text settings alone", {
     gp <- gpar_grafit("line", base_size = size)
     expected <- grid::gpar(col = line$colour, lwd = line$linewidth * ggplot2::.pt,
                            lineend = line$lineend)
-    expect_equal(grid::segmentsGrob(gp = gp)$gp, expected)
+    expect_equal(gp, expected)
   }
 })
 

@@ -41,17 +41,11 @@ theme_grafit <- function(base_size = 12, base_family = "Krub") {
       palette.fill.discrete = grafit_discrete,
       palette.color.continuous = continuous,
       palette.fill.continuous = continuous,
-      text = ggplot2::element_text(
-        lineheight = style$line_height, inherit.blank = TRUE
-      ),
       plot.title = ggplot2::element_text(
         face = style$heading_face, size = ggplot2::rel(style$title_size)
       ),
       axis.text = ggplot2::element_text(
         color = style$muted, size = ggplot2::rel(style$label_size)
-      ),
-      panel.grid = ggplot2::element_line(
-        color = style$grid_color, inherit.blank = TRUE
       ),
       panel.grid.minor = ggplot2::element_blank(),
       panel.spacing = grid::unit(1.1, "lines"),
@@ -60,12 +54,17 @@ theme_grafit <- function(base_size = 12, base_family = "Krub") {
         size = ggplot2::rel(style$strip_size)
       ),
       strip.placement = "outside",
-      legend.title = ggplot2::element_text(
-        size = ggplot2::rel(style$legend_title_size), inherit.blank = TRUE
-      ),
-      legend.text = ggplot2::element_text(
-        size = ggplot2::rel(style$legend_size), inherit.blank = TRUE
-      ),
       legend.position = "top"
     )
+}
+
+grafit_discrete <- function(n) {
+  safe <- grafit_palettes$safe
+  if (n <= length(safe)) {
+    return(safe[seq_len(n)])
+  }
+
+  warning("Safe supports up to ", length(safe), " categories. ",
+          "Using Dynamic for all ", n, " categories.", call. = FALSE)
+  grDevices::hcl.colors(n, palette = "Dynamic")
 }

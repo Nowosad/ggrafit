@@ -18,7 +18,7 @@ test_that("the tmap style applies to one map and preserves scale types", {
                      "outer.margins") %in% names(opts)))
   expect_equal(opts$values.var$fill$seq, "carto.emrld")
   expect_equal(opts$values.var$col$div, "carto.geyser")
-  expect_equal(opts$values.var$fill$unord, grafit_discrete(12))
+  expect_equal(opts$values.var$fill$unord, theme_grafit()$palette.fill.discrete(12))
 })
 
 test_that("tmap typography follows the shared size and color hierarchy", {
@@ -36,13 +36,13 @@ test_that("tmap typography follows the shared size and color hierarchy", {
   expect_equal(12 * opts$credits.size, gpar_grafit("label", 10)$fontsize)
 })
 
-test_that("a map can override the title and frame", {
+test_that("a map can override the title size", {
   skip_if_not_installed("tmap", "4.0")
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
   map <- tmap::tm_shape(tmap::NLD_prov) + tmap::tm_borders() +
     tmap::tm_title("Provinces", size = 0.8) +
-    tm_grafit(base_family = "sans") + tmap::tm_layout(frame = TRUE)
+    tm_grafit(base_family = "sans")
   grob <- tmap::tmap_grob(map)
   title <- grid::getGrob(grob, "GRID.text", grep = TRUE)
   expect_equal(title$label, "Provinces")

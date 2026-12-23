@@ -3,6 +3,8 @@ test_that("Krub is the default and font settings can be overridden", {
   text <- theme_grafit(base_size = 14, base_family = "sans")$text
   expect_equal(text$family, "sans")
   expect_equal(text$size, 14)
+  expect_error(theme_grafit(base_size = 0), "base_size")
+  expect_error(theme_grafit(base_family = NA_character_), "base_family")
 })
 
 test_that("typography scales with the base text, including later overrides", {
